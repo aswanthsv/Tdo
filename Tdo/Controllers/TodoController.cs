@@ -19,5 +19,10 @@ namespace Tdo.Controllers
             var items = await _todoService.GetAllAsync();
             return Ok(items);
         }
+
+        [HttpPost]
+        public async Task<IActionResult> Post(TodoItem item) =>
+                        Ok(await _todoService.CreateAsync(item));
+
     }
 }
