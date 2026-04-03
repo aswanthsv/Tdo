@@ -19,5 +19,13 @@ namespace Tdo.Controllers
             var items = await _todoService.GetAllAsync();
             return Ok(items);
         }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, [FromBody] TodoItem item)
+        {
+            var success = await _todoService.UpdateAsync(id, item);
+            if (!success) return NotFound();
+            return NoContent();
+        }
     }
 }

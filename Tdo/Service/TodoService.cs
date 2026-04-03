@@ -23,5 +23,15 @@ namespace Tdo.Service
             await _context.SaveChangesAsync();
             return item;
         }
+
+        public async Task<bool> UpdateAsync(int id, TodoItem item)
+        {
+            var existingItem = await _context.TodoItems.FindAsync(id);
+            if (existingItem == null) return false;
+            existingItem.Title = item.Title;
+            existingItem.IsCompleted = item.IsCompleted;
+            await _context.SaveChangesAsync();
+            return true;
+        }
     }
 }
